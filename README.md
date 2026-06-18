@@ -1,27 +1,36 @@
-SwinANA
-Automated ANA Pattern Analysis System
+# SwinANA
+
+## Automated ANA Pattern Analysis System
 
 SwinANA is a deep learning-based software framework for automated Antinuclear Antibody (ANA) pattern classification from indirect immunofluorescence (IIF) HEp-2 cell images.
 
-The system combines local fluorescence texture features from DenseNet121 with global cellular morphology representations from a Swin Transformer backbone. Feature fusion is performed using a Fluorescence Attention Module (FAM), enabling adaptive integration of complementary information for robust ANA pattern recognition.
+The framework combines the local fluorescence texture extraction capability of DenseNet121 with the global feature representation power of a Swin Transformer. An adaptive Fluorescence Attention Module (FAM) fuses both feature streams for robust ANA pattern recognition and classification.
 
-Key Features
-Swin Transformer branch for global feature extraction
-DenseNet121 branch for local fluorescence texture analysis
-Fluorescence Attention Module (FAM)
-CLAHE-based fluorescence enhancement
-EigenCAM explainability visualization
-Multi-instance image analysis
-PDF report generation
-Save visualization outputs
-Modern desktop GUI (PySide6)
-Windows executable support
-Architecture
+---
+
+## Features
+
+* Swin Transformer branch for global morphology analysis
+* DenseNet121 branch for local fluorescence texture extraction
+* Fluorescence Attention Module (FAM) for adaptive feature fusion
+* CLAHE-based fluorescence enhancement
+* EigenCAM explainability visualization
+* Multi-instance image analysis (1–20 images per instance)
+* Interactive desktop GUI using PySide6
+* PDF report generation
+* Image export functionality
+* Windows executable support
+
+---
+
+## Architecture
+
+```text
 Input Image
-      │
-      ▼
- CLAHE Enhancement
-      │
+     │
+     ▼
+CLAHE Enhancement
+     │
  ┌───────────────┬───────────────┐
  ▼               ▼
 DenseNet121    Swin Transformer
@@ -39,45 +48,82 @@ Embedding     Embedding
  Classification Head
          ▼
  ANA Pattern Prediction
-Supported ANA Classes
-Cytoplasmic
-Cytoplasmic Speckled
-DFS
-Mitotic
-Negative
-Nuclear Speckled + Cytoplasmic
-Nuclear Homogeneous
-Nuclear Homogeneous + Nuclear Speckled
-Nuclear Speckled
-Nucleolar
-Cytoplasmic + Nuclear Homogeneous
-GUI Features
-Add multiple instances
-Add 1–20 images per instance
-Instance-level prediction
-Confidence score visualization
-Probability distribution display
-CLAHE visualization
-Swin EigenCAM visualization
-DenseNet EigenCAM visualization
-PDF report generation
-Save analysis images
-Installation
-Clone Repository
+```
+
+## Supported ANA Classes
+
+* Cytoplasmic
+* Cytoplasmic Speckled
+* DFS
+* Mitotic
+* Negative
+* Nuclear Speckled + Cytoplasmic
+* Nuclear Homogeneous
+* Nuclear Homogeneous + Nuclear Speckled
+* Nuclear Speckled
+* Nucleolar
+* Cytoplasmic + Nuclear Homogeneous
+
+---
+
+## GUI Capabilities
+
+* Add multiple patient/sample instances
+* Add 1–20 images per instance
+* Instance-level prediction
+* Confidence score visualization
+* Probability distribution display
+* Original image visualization
+* CLAHE-enhanced image visualization
+* Swin Transformer EigenCAM visualization
+* DenseNet EigenCAM visualization
+* PDF report generation
+* Save visualization outputs
+
+---
+
+## Installation
+
+### Clone Repository
+
+```bash
 git clone https://github.com/YOUR_USERNAME/SwinANA.git
 cd SwinANA
-Create Environment
+```
+
+### Create Virtual Environment
+
+```bash
 python -m venv venv
-Activate Environment
+```
 
-Windows
+### Activate Environment
 
+Windows:
+
+```bash
 venv\Scripts\activate
-Install Dependencies
+```
+
+### Install Dependencies
+
+```bash
 pip install -r requirements.txt
-Run Application
+```
+
+---
+
+## Run Application
+
+```bash
 python main.py
-Build Executable
+```
+
+---
+
+## Build Windows Executable
+
+```bash
 pyinstaller ^
 --clean ^
 --noconfirm ^
@@ -87,29 +133,88 @@ pyinstaller ^
 --add-data "assets;assets" ^
 --add-data "models;models" ^
 main.py
-Technology Stack
-Python
-PyTorch
-timm
-OpenCV
-NumPy
-PIL
-PySide6
-ReportLab
-Project Information
+```
 
-Developed at:
+---
+
+## Technology Stack
+
+* Python
+* PyTorch
+* timm
+* OpenCV
+* NumPy
+* Pillow
+* PySide6
+* ReportLab
+
+---
+
+## Project Structure
+
+```text
+SwinANA/
+
+├── assets/
+│   ├── logo.png
+│   ├── splash.png
+│   └── app_icon.ico
+│
+├── backend/
+│
+├── models/
+│   └── best_val_swinana_fam.pt
+│
+├── ui/
+│
+├── utils/
+│   └── resource_path.py
+│
+├── main.py
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## Research Contributions
+
+* Hybrid CNN-Transformer architecture for ANA pattern classification
+* Adaptive Fluorescence Attention Module (FAM)
+* Explainable AI using EigenCAM visualization
+* Multi-instance prediction framework
+* CLAHE-based fluorescence enhancement pipeline
+
+---
+
+## Developed At
 
 Indian Institute of Information Technology Kalyani (IIIT Kalyani)
 
-Funding Support:
+---
 
-Department of Science & Technology and Biotechnology (DSTBT), Government of West Bengal
+## Funding Support
 
-License
+Department of Science & Technology and Biotechnology (DSTBT)
+
+Government of West Bengal
+
+---
+
+## License
 
 MIT License
 
-Citation
+---
 
-If you use SwinANA in academic work, please cite the associated publication when available.
+## Citation
+
+If you use SwinANA in academic research, please cite the associated publication when available.
+
+---
+
+## Version
+
+**SwinANA v1.0**
+
+Initial Public Release
