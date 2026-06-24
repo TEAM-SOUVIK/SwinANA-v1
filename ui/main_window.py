@@ -126,7 +126,7 @@ class MainWindow(QMainWindow):
             """
             font-size:24px;
             font-weight:bold;
-            color:white;
+            color:#0D47A1;
             """
         )
 
@@ -547,7 +547,7 @@ class MainWindow(QMainWindow):
         main_layout.addWidget(splitter)
         self.resize(1600, 900)
         self.setMinimumSize(1200, 800)
-        self.apply_dark_theme()
+        self.apply_light_theme()
 
     def create_menu(self):
 
@@ -1083,26 +1083,61 @@ class MainWindow(QMainWindow):
             )
         )
 
-    def apply_dark_theme(self):
+    def apply_light_theme(self):
 
         self.setStyleSheet("""
+
         QMainWindow{
-            background:#1e1e1e;
+            background:#f4f6f8;
         }
 
         QWidget{
-            color:white;
-            background:#1e1e1e;
+            background:#f4f6f8;
+            color:#202124;
+            font-size:10pt;
+        }
+
+        QGroupBox{
+            background:white;
+            border:1px solid #d0d7de;
+            border-radius:8px;
+            margin-top:12px;
+            font-weight:bold;
+            padding-top:10px;
+        }
+
+        QGroupBox::title{
+            subcontrol-origin: margin;
+            left:10px;
+            padding:0 5px;
+            color:#202124;
         }
 
         QListWidget{
-            background:#2a2a2a;
-            border:1px solid #444;
+            background:white;
+            border:1px solid #d0d7de;
+            border-radius:6px;
         }
 
         QTextEdit{
-            background:#2a2a2a;
-            border:1px solid #444;
+            background:white;
+            border:1px solid #d0d7de;
+            border-radius:6px;
+            color:#202124;
+        }
+
+        QTableWidget{
+            background:white;
+            border:1px solid #d0d7de;
+            gridline-color:#d0d7de;
+            alternate-background-color:#f8f9fa;
+        }
+
+        QHeaderView::section{
+            background:#e9ecef;
+            border:1px solid #d0d7de;
+            padding:4px;
+            font-weight:bold;
         }
 
         QPushButton{
@@ -1114,28 +1149,73 @@ class MainWindow(QMainWindow):
             padding:10px;
             min-height:30px;
         }
-        
+
         QPushButton:hover{
             background:#2196F3;
         }
-        
+
         QPushButton:pressed{
             background:#0D47A1;
         }
 
-        QGroupBox{
-            border:2px solid #404040;
-            border-radius:10px;
-            margin-top:12px;
-            font-weight:bold;
-            padding-top:10px;
+        QLabel{
+            color:#202124;
+            background:transparent;
         }
 
-        QGroupBox::title{
-            subcontrol-origin: margin;
-            left:10px;
-            padding:0 5px;
+        QTabWidget::pane{
+            border:1px solid #d0d7de;
+            background:white;
         }
+
+        QTabBar::tab{
+            background:#e9ecef;
+            color:#202124;
+            padding:8px 16px;
+            border:1px solid #d0d7de;
+            border-bottom:none;
+        }
+
+        QTabBar::tab:selected{
+            background:white;
+            font-weight:bold;
+        }
+
+        QProgressBar{
+            border:1px solid #d0d7de;
+            border-radius:5px;
+            background:white;
+            text-align:center;
+        }
+
+        QProgressBar::chunk{
+            background:#1976D2;
+            border-radius:4px;
+        }
+
+        QStatusBar{
+            background:#e9ecef;
+            color:#202124;
+        }
+
+        QMenuBar{
+            background:#f4f6f8;
+            color:#202124;
+        }
+
+        QMenuBar::item:selected{
+            background:#dbeafe;
+        }
+
+        QMenu{
+            background:white;
+            border:1px solid #d0d7de;
+        }
+
+        QMenu::item:selected{
+            background:#dbeafe;
+        }
+
         """)
 
     def show_probabilities(self, probabilities):
